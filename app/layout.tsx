@@ -8,8 +8,7 @@ const mono = localFont({ src: "./fonts/JetBrainsMono.woff2", weight: "400 500", 
 
 const SITE_URL = "https://portfolio-website-olive-psi-84.vercel.app";
 const TITLE = "Abdur Raheem Shaikh | Software & AI";
-const DESCRIPTION =
-  "Computer Science graduate turning customer problems into working software. Full-stack, AI & RAG, DevOps, and VoxJobs, a voice-driven AI job assistant.";
+const DESCRIPTION = "Computer Science graduate turning customer problems into working software.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

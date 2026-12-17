@@ -285,7 +285,8 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 @media (max-width: 720px) {
   .nav { top: 8px; margin: 8px 12px 0; border-radius: 20px; }
   .nav-actions .btn { display: none; }
-  .brand-text { display: none; }
+  .brand-text small { display: none; }
+  .brand-text strong { font-size: 0.88rem; }
   .skills, .grid, .edu, .contact-cards { grid-template-columns: 1fr; }
   .skill.wide, .skill.full { grid-column: auto; }
   .feature .video { order: -1; }
@@ -360,8 +361,9 @@ video { cursor: auto; }
   .big-name { font-size: 3.4rem; top: -4%; }
   .float { padding: 6px 10px; border-radius: 12px; font-size: 0.64rem; max-width: 150px; }
   .float b { font-size: 0.76rem; }
-  .f1 { left: -6px; bottom: 20%; }
-  .f2 { right: -6px; bottom: 5%; }
+  .f1 { left: -8px; top: 56%; bottom: auto; }
+  .f2 { right: -8px; bottom: 2%; }
+  .creds { justify-content: center; }
   .hello { font-size: 0.72rem; margin-bottom: 10px; }
   .hero h1 { font-size: 1.55rem; margin-bottom: 12px; }
   .creds { gap: 6px; margin-bottom: 12px; }

@@ -359,7 +359,7 @@ export default function Home() {
               Turning customer problems into <span className="grad">working software.</span>
             </h1>
             <div className="creds anim" style={{ ["--i" as string]: 2 }}>
-              <span>FAST-NUCES · Dean’s List</span>
+              <span>FAST-NUCES · CS 2026 · Dean’s List</span>
               <span>Product Experience Analyst · US Mobile</span>
             </div>
             <p className="lead anim" style={{ ["--i" as string]: 3 }}>
