@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "600"], display: "swap", variable: "--font-inter" });
-const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap", variable: "--font-grotesk" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], display: "swap", variable: "--font-mono" });
+const inter = localFont({ src: "./fonts/Inter.woff2", weight: "300 600", display: "swap", variable: "--font-inter" });
+const grotesk = localFont({ src: "./fonts/SpaceGrotesk.woff2", weight: "400 600", display: "swap", variable: "--font-grotesk" });
+const mono = localFont({ src: "./fonts/JetBrainsMono.woff2", weight: "400 500", display: "swap", variable: "--font-mono" });
 
 export const metadata: Metadata = {
   title: "Abdur Raheem Shaikh | Software & AI",
