@@ -284,8 +284,6 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 }
 @media (max-width: 720px) {
   .nav { top: 8px; margin: 8px 12px 0; border-radius: 20px; }
-  .nav-links { overflow-x: auto; scrollbar-width: none; }
-  .nav-links a { padding: 6px 10px; font-size: 0.8rem; white-space: nowrap; }
   .nav-actions .btn { display: none; }
   .brand-text { display: none; }
   .skills, .grid, .edu, .contact-cards { grid-template-columns: 1fr; }
@@ -334,3 +332,71 @@ video { cursor: auto; }
 .chips.tech { margin-top: 12px; }
 .float { background: rgba(255, 255, 255, 0.92); }
 :root[data-theme="dark"] .float { background: rgba(10, 16, 26, 0.88); }
+
+/* Hamburger */
+.burger { display: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--glass); cursor: pointer; padding: 0; position: relative; }
+.burger span { position: absolute; left: 10px; right: 10px; height: 1.6px; border-radius: 2px; background: var(--ink); transition: transform 0.3s, opacity 0.2s, top 0.3s; }
+.burger span:nth-child(1) { top: 11px; }
+.burger span:nth-child(2) { top: 16px; }
+.burger span:nth-child(3) { top: 21px; }
+.burger.open span:nth-child(1) { top: 16px; transform: rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { top: 16px; transform: rotate(-45deg); }
+
+@media (max-width: 720px) {
+  body { font-size: 14px; }
+  .burger { display: block; }
+  .nav { padding: 5px 6px 5px 8px; }
+  .logo { width: 24px; height: 24px; }
+  .nav-links {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; gap: 2px; padding: 8px;
+    border: 1px solid var(--line); border-radius: 18px; background: var(--bg); box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.55);
+  }
+  .nav-links.open { display: flex; animation: rise 0.25s ease both; }
+  .nav-links a { padding: 11px 14px; font-size: 0.9rem; border-radius: 12px; }
+  main { padding: 0 16px; }
+  .hero { gap: 22px; padding: 22px 0 14px; }
+  .portrait { width: min(100%, 210px); }
+  .big-name { font-size: 3.4rem; top: -4%; }
+  .float { padding: 6px 10px; border-radius: 12px; font-size: 0.64rem; max-width: 150px; }
+  .float b { font-size: 0.76rem; }
+  .f1 { left: -6px; bottom: 20%; }
+  .f2 { right: -6px; bottom: 5%; }
+  .hello { font-size: 0.72rem; margin-bottom: 10px; }
+  .hero h1 { font-size: 1.55rem; margin-bottom: 12px; }
+  .creds { gap: 6px; margin-bottom: 12px; }
+  .creds span { padding: 4px 10px; font-size: 0.68rem; }
+  .lead { font-size: 0.86rem; }
+  .cta-row { gap: 8px; margin-top: 16px; }
+  .btn { padding: 9px 16px; font-size: 0.8rem; }
+  .section { padding: 28px 0; }
+  .kicker { font-size: 0.68rem; margin-bottom: 6px; }
+  .section h2 { font-size: 1.2rem; margin-bottom: 14px; }
+  .glass { border-radius: 16px; }
+  .timeline { gap: 10px; }
+  .timeline article { padding: 16px; }
+  .timeline h3 { font-size: 1rem; }
+  .org { font-size: 0.82rem; margin-bottom: 8px; }
+  .timeline li { font-size: 0.82rem; margin-bottom: 4px; }
+  .date { font-size: 0.7rem; }
+  .skills, .grid, .edu { gap: 10px; }
+  .skill { padding: 14px 16px; }
+  .skill-head { margin-bottom: 10px; }
+  .skill-head i { width: 24px; height: 24px; font-size: 0.7rem; border-radius: 7px; }
+  .skill h3 { font-size: 0.86rem; }
+  .chips { gap: 6px; }
+  .chips span { padding: 3px 10px; font-size: 0.72rem; }
+  .chips.small span { padding: 2px 8px; font-size: 0.66rem; }
+  .feature { padding: 16px; gap: 16px; }
+  .feature h3 { font-size: 1.5rem; }
+  .badge { font-size: 0.6rem; padding: 3px 10px; margin-bottom: 10px; }
+  .sub, .ticks li, .role { font-size: 0.82rem; }
+  .card { padding: 16px; gap: 8px; }
+  .card h3 { font-size: 0.98rem; }
+  .card p { font-size: 0.82rem; }
+  .tag { font-size: 0.64rem; }
+  .link-card { padding: 16px 18px; }
+  .link-card strong { font-size: 0.9rem; }
+  .footer { font-size: 0.74rem; padding: 18px 16px 28px; }
+  .buddy-btn { width: 34px; height: 34px; }
+}

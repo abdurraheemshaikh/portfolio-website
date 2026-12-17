@@ -244,6 +244,7 @@ function Buddy() {
 
 export default function Home() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [menu, setMenu] = useState(false);
   const progress = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -326,7 +327,7 @@ export default function Home() {
             <small>Software · AI</small>
           </span>
         </a>
-        <nav className="nav-links" aria-label="Primary">
+        <nav className={`nav-links ${menu ? "open" : ""}`} aria-label="Primary" onClick={() => setMenu(false)}>
           <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
@@ -340,6 +341,11 @@ export default function Home() {
           <a className="btn small primary" href="#contact">
             Get in touch
           </a>
+          <button className={`burger ${menu ? "open" : ""}`} onClick={() => setMenu((m) => !m)} aria-label="Toggle menu" aria-expanded={menu}>
+            <span />
+            <span />
+            <span />
+          </button>
         </div>
       </header>
 
