@@ -1,445 +1,532 @@
 "use client";
 
-import type { CSSProperties } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+const EMAIL = "abdurraheemshaikh155@gmail.com";
+const LINKEDIN = "https://www.linkedin.com/in/abdur-raheem-shaikh-55b0382b5/";
+
+const experience = [
+  {
+    date: "Sep 2026 – Present",
+    role: "Product Experience Analyst",
+    org: "US Mobile",
+    points: [
+      "Engage directly with customers to investigate technical and service-related issues, troubleshoot problems, and drive resolutions.",
+      "Evaluate product experiences and identify recurring challenges and opportunities to improve service delivery.",
+      "Develop hands-on understanding of US telecom infrastructure, MVNO operations, and multi-network environments, including Warp, Dark Star, and Light Speed.",
+      "Translate real-world customer issues into actionable insights to improve product experience, service quality, and reliability.",
+    ],
+    tech: [] as string[],
+  },
+  {
+    date: "Jun – Jul 2025",
+    role: "Python Developer Intern",
+    org: "NETSOL Technologies Pakistan",
+    points: [
+      "Developed a full-stack real-estate web application using FastAPI (Python) for the backend and React.js for the frontend.",
+      "Implemented backend authentication workflows and integrated frontend requests using Axios for client-server communication.",
+      "Worked with SQLAlchemy and PostgreSQL while collaborating with the team on API integration, deployment, and backend optimization.",
+    ],
+    tech: ["Python", "FastAPI", "React.js", "PostgreSQL", "SQLAlchemy", "Axios"],
+  },
+  {
+    date: "Jan – May 2025",
+    role: "Lab Demonstrator, Computer Networks",
+    org: "FAST National University of Computer and Emerging Sciences, Islamabad",
+    points: ["Guided students through networking concepts and practical exercises, including configuring and troubleshooting network protocols."],
+    tech: [] as string[],
+  },
+];
+
+const skills = [
+  { title: "Programming", icon: "</>", span: "", items: ["C++", "Python", "Java", "JavaScript", "TypeScript", "SQL", "HTML", "CSS", "Assembly", "SFML"] },
+  { title: "Web & databases", icon: "◧", span: "", items: ["React.js", "TypeScript", "FastAPI", "REST APIs", "Axios", "PostgreSQL", "SQL"] },
+  { title: "DevOps & cloud", icon: "⚙", span: "", items: ["Docker", "Docker Compose", "Kubernetes", "Terraform", "AWS (EC2, S3, IAM)", "GitHub Actions", "CI/CD"] },
+  { title: "AI / ML", icon: "✦", span: "", items: ["Machine Learning", "Data Preprocessing", "Feature Engineering", "Neural Networks"] },
+  { title: "Generative AI", icon: "◈", span: "wide", items: ["RAG", "LangChain", "Prompt Engineering", "Embeddings", "LLM-based Chatbots", "OpenAI API", "Hugging Face Transformers"] },
+  { title: "Tools", icon: "✎", span: "", items: ["Git", "GitHub", "Jira", "Postman", "Cursor", "GitHub Copilot"] },
+  { title: "Customer & product", icon: "☺", span: "wide", items: ["Issue investigation", "Troubleshooting", "Product experience analysis", "Telecom / MVNO", "Collaboration", "Communication"] },
+  { title: "Core concepts", icon: "∑", span: "full", items: ["OOP", "Data Structures & Algorithms", "Operating Systems", "Computer Networks", "Distributed Systems", "Agile / Scrum"] },
+];
+
+const vox = [
+  "Voice-driven job search and applications through Speech-to-Text and Text-to-Speech",
+  "RAG pipeline with vector embeddings for semantic job matching",
+  "Job scraping and ingestion, plus automated application workflows",
+  "AI mock-interview module that evaluates answers and gives feedback",
+];
 
 const projects = [
   {
-    title: "VoxJobs",
-    label: "Final Year Project · AI",
-    stack: "STT · RAG · TTS · FastAPI",
-    text: "Built a voice-driven AI job discovery system that lets users search and apply for jobs through natural voice commands.",
+    title: "LLM Document Query Assistant",
+    tag: "RAG · GenAI",
+    stack: ["Python", "LangChain", "FAISS", "OpenAI API"],
+    text: "Question-answering over large PDFs using embedding retrieval, custom prompt pipelines, and metadata-filtered hybrid search.",
   },
   {
     title: "Whispering Hands",
-    label: "Accessibility · AI",
-    stack: "React · FastAPI · MediaPipe · OpenCV",
-    text: "An AI-powered sign language translator with real-time gesture recognition, sign-to-text conversion, and speech output.",
+    tag: "Accessibility · Vision",
+    stack: ["React", "FastAPI", "MediaPipe", "OpenCV"],
+    text: "Real-time sign-language alphabet translator with hand-gesture recognition, sign-to-text conversion, and speech output.",
   },
   {
     title: "Real Estate Marketplace",
-    label: "Full stack platform",
-    stack: "React · FastAPI · PostgreSQL",
-    text: "A full-stack property platform featuring JWT authentication, role-based dashboards, and advanced property search.",
+    tag: "Full stack",
+    stack: ["React", "FastAPI", "PostgreSQL", "JWT"],
+    text: "Property platform with secure APIs, dynamic search, and dashboards for users, builders, and agents.",
   },
   {
     title: "Event Booking Platform",
-    label: "Microservices",
-    stack: "Docker · Kubernetes · REST APIs",
-    text: "Designed containerized booking microservices with REST APIs, orchestration, and scalable deployment.",
+    tag: "Microservices",
+    stack: ["Docker", "Kubernetes", "REST"],
+    text: "Containerized booking services with REST APIs, orchestration, and scalable deployment.",
   },
   {
-    title: "Console Booking Management System",
-    label: "Java application",
-    stack: "Java · OOP",
-    text: "Implemented a multi-role reservation system supporting hotels, restaurants, cinemas, and rentals.",
+    title: "AI-Powered TORCS Driver",
+    tag: "Machine learning",
+    stack: ["Python", "Neural Networks", "TORCS"],
+    text: "Feedforward network trained on human driving data for real-time steering, throttle, and braking decisions.",
   },
   {
-    title: "AI-Powered TORCS Car Simulator",
-    label: "Machine learning",
-    stack: "Python · Neural Networks · TORCS",
-    text: "Trained a self-driving controller on human driving data for real-time throttle, steering, and braking decisions.",
+    title: "Console Booking System",
+    tag: "Java · OOP",
+    stack: ["Java", "OOP"],
+    text: "Multi-role reservation system covering hotel, restaurant, cinema, and rental bookings.",
   },
 ];
 
-const skillGroups = [
-  { title: "Languages", items: ["C++", "Python", "Java", "JavaScript", "SQL", "HTML", "CSS", "Assembly"] },
-  { title: "Frameworks & tools", items: ["React.js", "FastAPI", "Node.js", "Axios", "Git", "GitHub Actions", "Jira", "Scrum", "n8n"] },
-  { title: "Cloud & DevOps", items: ["Docker", "Kubernetes", "Terraform", "CI/CD", "AWS · EC2, S3, IAM"] },
-  {
-    title: "AI, systems & concepts",
-    items: ["RAG systems", "Pandas", "NumPy", "Scikit-learn", "Feature Engineering", "EDA", "Supervised Learning", "Unsupervised Learning", "TCP/IP", "NAT", "DHCP", "Routing", "Cisco Networking", "OpenMP", "MPI", "OpenCL", "SIMD", "Data Structures", "Algorithms", "Operating Systems", "OOP", "Software Design", "System Architecture", "SDLC"],
-  },
-];
 
-const rotatingSkills = [
-  "C++",
-  "Python",
-  "Java",
-  "JavaScript",
-  "React",
-  "FastAPI",
-  "Node.js",
-  "RAG Systems",
-  "Docker",
-  "Kubernetes",
-  "Terraform",
-  "AWS",
-  "GitHub Actions",
-  "PostgreSQL",
-  "System Design",
-  "Networking",
-];
+function LogoMark() {
+  return (
+    <svg className="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="var(--accent)" />
+          <stop offset="0.55" stopColor="var(--accent-2)" />
+          <stop offset="1" stopColor="var(--accent-3)" />
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#lg)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M9 56 L32 8 L55 56" />
+        <path d="M20 40 H44" strokeWidth="4.4" />
+      </g>
+      <g fill="url(#lg)">
+        <circle cx="32" cy="9" r="5.4" />
+        <circle cx="19" cy="40" r="3.8" />
+        <circle cx="45" cy="40" r="3.8" />
+      </g>
+    </svg>
+  );
+}
 
-export default function Home() {
-  const [isDark, setIsDark] = useState(true);
-  const [menuOpen, setMenuOpen] = useState(false);
+function LazyVideo() {
+  const ref = useRef<HTMLVideoElement>(null);
 
-  const applyTheme = (theme: "dark" | "light") => {
-    document.documentElement.dataset.theme = theme;
-    document.body.dataset.theme = theme;
-    try {
-      window.localStorage.setItem("theme", theme);
-    } catch {
-      // Ignore storage failures (private mode/restricted browser settings).
-    }
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          if (!v.src) v.src = "/voxjobs-demo.mp4";
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      },
+      { rootMargin: "150px" }
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+
+  return <video ref={ref} muted loop playsInline controls preload="none" aria-label="VoxJobs demo video" />;
+}
+
+const chatter = ["Hi, I’m Abdur 👋", "Psst… VoxJobs is worth a look", "Say hi on LinkedIn!", "Scroll down, there’s more", "Need a hand? Drop me an email"];
+
+function Buddy() {
+  const svg = useRef<SVGSVGElement>(null);
+  const [line, setLine] = useState(0);
+  const [show, setShow] = useState(false);
+  const timer = useRef<number>(0);
+
+  const say = (i: number) => {
+    setLine(i);
+    setShow(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setShow(false), 3800);
   };
 
   useEffect(() => {
-    const theme = isDark ? "dark" : "light";
-    applyTheme(theme);
-  }, [isDark]);
+    const t = window.setTimeout(() => say(0), 1800);
+    const onMove = (e: PointerEvent) => {
+      const el = svg.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2);
+      const dy = e.clientY - (r.top + r.height / 2);
+      const m = Math.max(1, Math.hypot(dx, dy));
+      const k = Math.min(1, m / 160);
+      el.style.setProperty("--px", `${(dx / m) * 2.6 * k}px`);
+      el.style.setProperty("--py", `${(dy / m) * 2 * k}px`);
+      el.style.setProperty("--tilt", `${Math.max(-1, Math.min(1, dx / 500)) * 7}deg`);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.clearTimeout(t);
+      window.clearTimeout(timer.current);
+      window.removeEventListener("pointermove", onMove);
+    };
+  }, []);
+
+  return (
+    <div className="buddy">
+      <div className={`bubble ${show ? "on" : ""}`} role="status">
+        {chatter[line]}
+      </div>
+      <button className="buddy-btn" onClick={() => say((line + 1) % chatter.length)} aria-label="Say hi to the avatar">
+        <svg ref={svg} viewBox="0 0 100 100" className="avatar" aria-hidden="true">
+          <path className="cl-body" d="M10 100 Q10 72 50 70 Q90 72 90 100 Z" />
+          <path className="cl-collar" d="M30 73 Q50 90 70 73 Q64 67 50 67 Q36 67 30 73 Z" />
+          <g className="cl-string" strokeWidth="1.8" strokeLinecap="round">
+            <path d="M45 82 L44 93" />
+            <path d="M55 82 L56 93" />
+          </g>
+          <path d="M42 60 V71 Q50 77 58 71 V60 Z" fill="#d79a6f" />
+          <g className="head">
+            <circle cx="29.5" cy="50" r="4.2" fill="#d9976a" />
+            <circle cx="70.5" cy="50" r="4.2" fill="#d9976a" />
+            <circle cx="50" cy="48" r="21" fill="#e9b28a" />
+            <path d="M29.5 52 Q31 70 50 72 Q69 70 70.5 52 Q66 66 50 67 Q34 66 29.5 52 Z" fill="#2a2126" opacity="0.88" />
+            <circle cx="36" cy="57" r="4" fill="#ff8f8f" opacity="0.22" />
+            <circle cx="64" cy="57" r="4" fill="#ff8f8f" opacity="0.22" />
+            <path d="M43.5 61 Q50 66 56.5 61" stroke="#8a4a3a" strokeWidth="2" fill="none" strokeLinecap="round" />
+            <path d="M43 57.5 Q50 54.5 57 57.5" stroke="#2a2126" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+            <path d="M28 46 Q23 22 50 17 Q77 22 72 46 Q69 34 50 32 Q31 34 28 46 Z" fill="#1b1a20" />
+            <g fill="#1b1a20">
+              <circle cx="27" cy="40" r="5" />
+              <circle cx="26" cy="32" r="6" />
+              <circle cx="31" cy="24" r="7" />
+              <circle cx="39" cy="19" r="7.5" />
+              <circle cx="49" cy="16" r="8" />
+              <circle cx="59" cy="19" r="7.5" />
+              <circle cx="68" cy="24" r="7" />
+              <circle cx="74" cy="32" r="6" />
+              <circle cx="73" cy="40" r="5" />
+              <circle cx="38" cy="33" r="5" />
+              <circle cx="46" cy="31" r="5" />
+              <circle cx="54" cy="31" r="5" />
+              <circle cx="62" cy="33" r="5" />
+            </g>
+            <g stroke="#43414f" strokeWidth="1.2" fill="none" strokeLinecap="round">
+              <path d="M34 20 q4 -3 8 -1" />
+              <path d="M54 14 q5 -2 8 1" />
+              <path d="M66 22 q4 0 6 4" />
+            </g>
+            <path d="M36 41.5 Q41 39 46 41.5 M54 41.5 Q59 39 64 41.5" stroke="#1b1a20" strokeWidth="2" fill="none" strokeLinecap="round" />
+            <g className="eyes">
+              <circle cx="41" cy="48" r="4.6" fill="#fff" />
+              <circle cx="59" cy="48" r="4.6" fill="#fff" />
+              <g className="pupils">
+                <circle cx="41" cy="48" r="2.5" fill="#1b1a20" />
+                <circle cx="59" cy="48" r="2.5" fill="#1b1a20" />
+                <circle cx="42" cy="47" r="0.85" fill="#fff" />
+                <circle cx="60" cy="47" r="0.85" fill="#fff" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      </button>
+    </div>
+  );
+}
+
+export default function Home() {
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const progress = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const elements = document.querySelectorAll<HTMLElement>(".reveal");
+    setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+  }, []);
 
+  useEffect(() => {
+    const els = document.querySelectorAll<HTMLElement>(".reveal");
     if (!("IntersectionObserver" in window)) {
-      elements.forEach((element) => element.classList.add("is-visible"));
+      els.forEach((el) => el.classList.add("in"));
       return;
     }
-
-    document.documentElement.classList.add("motion-ready");
-    const observer = new IntersectionObserver(
+    document.documentElement.classList.add("motion");
+    const io = new IntersectionObserver(
       (entries) =>
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
           }
         }),
-      { rootMargin: "0px 0px -8%", threshold: 0.08 }
+      { threshold: 0.12 }
     );
-
-    elements.forEach((el) => observer.observe(el));
-
-    return () => {
-      observer.disconnect();
-      document.documentElement.classList.remove("motion-ready");
-    };
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
-    let hasPlayed = false;
-
-    try {
-      hasPlayed = window.localStorage.getItem("introPlayed") === "1";
-    } catch {
-      hasPlayed = false;
-    }
-
-    if (hasPlayed) {
-      return;
-    }
-
-    document.documentElement.classList.add("intro-once");
-
-    const timer = window.setTimeout(() => {
-      document.documentElement.classList.remove("intro-once");
-
-      try {
-        window.localStorage.setItem("introPlayed", "1");
-      } catch {
-        // Ignore storage restrictions and continue without persistence.
-      }
-    }, 1700);
-
+    const onScroll = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      if (progress.current) progress.current.style.transform = `scaleX(${h > 0 ? window.scrollY / h : 0})`;
+    };
+    let pending = false;
+    const onMove = (e: PointerEvent) => {
+      if (pending) return;
+      pending = true;
+      const { clientX, clientY } = e;
+      const target = e.target as HTMLElement;
+      requestAnimationFrame(() => {
+        pending = false;
+        const spot = target.closest<HTMLElement>(".spot");
+        if (!spot) return;
+        const r = spot.getBoundingClientRect();
+        spot.style.setProperty("--mx", `${clientX - r.left}px`);
+        spot.style.setProperty("--my", `${clientY - r.top}px`);
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("pointermove", onMove);
     return () => {
-      window.clearTimeout(timer);
-      document.documentElement.classList.remove("intro-once");
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("pointermove", onMove);
     };
   }, []);
 
-  const closeMenu = () => setMenuOpen(false);
-
   const toggleTheme = () => {
-    setIsDark((currentTheme) => !currentTheme);
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("theme-v2", next);
+    } catch {}
   };
 
   return (
-    <main className="page-shell" data-theme={isDark ? "dark" : "light"}>
-      <nav className="nav">
-        <a href="#top" className="brand" onClick={closeMenu}>
-          ARS<span>®</span>
+    <>
+      <Buddy />
+      <div className="progress" ref={progress} aria-hidden="true" />
+      <div className="bg" aria-hidden="true">
+        <i className="blob b1" />
+        <i className="blob b2" />
+      </div>
+
+      <header className="nav">
+        <a href="#top" className="brand">
+          <LogoMark />
+          <span className="brand-text">
+            <strong>Abdur Raheem</strong>
+            <small>Software · AI</small>
+          </span>
         </a>
-
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
-          {menuOpen ? "Close" : "Menu"}
-        </button>
-
-        <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-          <a href="#top" onClick={closeMenu}>Home</a>
-          <a href="#work" onClick={closeMenu}>Work</a>
-          <a href="#about" onClick={closeMenu}>About</a>
+        <nav className="nav-links" aria-label="Primary">
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div className="nav-actions">
+          <button className="icon-btn" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
+            {theme === "dark" ? "☀" : "☾"}
+          </button>
+          <a className="btn small primary" href="#contact">
+            Get in touch
+          </a>
         </div>
+      </header>
 
-        <button className="theme-toggle" type="button" onClick={toggleTheme} aria-pressed={!isDark} aria-label={`Switch to ${isDark ? "light" : "dark"} mode`} title={`Switch to ${isDark ? "light" : "dark"} mode`}>
-          {isDark ? "☼" : "◐"}
-        </button>
-        <a className="nav-cta" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
-      </nav>
-
-      <section id="top" className="hero reveal is-visible">
-        <div className="hero-main">
-          <p className="eyebrow">
-            <span /> Lahore, Pakistan · Available for work
-          </p>
-          <h1>
-            <span className="name-line">Abdur Raheem</span>
-            <span className="name-line accent-name">Shaikh.</span>
-          </h1>
-          <p className="hero-intro">
-            FAST CS graduate focused on full-stack development, AI-powered workflows, and thoughtful products that solve real problems.
-          </p>
-          <div className="hero-actions">
-            <a className="button primary" href="#work">
-              Explore my work
-            </a>
-            <a className="button simple-link" href="#contact">
-              Let’s connect →
-            </a>
+      <main id="top">
+        <section className="hero">
+          <div className="hero-text">
+            <p className="hello anim" style={{ ["--i" as string]: 0 }}>
+              <span className="live" /> Abdur Raheem Shaikh · Lahore, Pakistan
+            </p>
+            <h1 className="anim" style={{ ["--i" as string]: 1 }}>
+              Turning customer problems into <span className="grad">working software.</span>
+            </h1>
+            <div className="creds anim" style={{ ["--i" as string]: 2 }}>
+              <span>FAST-NUCES · Dean’s List</span>
+              <span>Product Experience Analyst · US Mobile</span>
+            </div>
+            <p className="lead anim" style={{ ["--i" as string]: 3 }}>
+              I’m a Computer Science graduate who writes code across full-stack and AI, and talks to customers every day at US Mobile. I like closing
+              the gap between what gets built and what people actually need.
+            </p>
+            <div className="cta-row anim" style={{ ["--i" as string]: 4 }}>
+              <a className="btn primary" href="#projects">
+                View my work
+              </a>
+              <a className="btn" href={LINKEDIN} target="_blank" rel="noreferrer">
+                LinkedIn ↗
+              </a>
+              <a className="btn ghost" href="#contact">
+                Contact →
+              </a>
+            </div>
           </div>
-        </div>
 
-        <aside className="hero-note hero-console">
-          <div className="console-bar"><span /><span /><span /><b>now-building</b></div>
-          <p className="console-prompt">raheem@portfolio:~$</p>
-          <strong>Turning good ideas into products people can actually use.</strong>
-          <div className="console-lines">
-            <span><i>01</i> Full-stack apps</span>
-            <span><i>02</i> AI workflows</span>
-            <span><i>03</i> DevOps</span>
-          </div>
-          <small><em>status:</em> curious, building, and ready for the next challenge.</small>
-        </aside>
-      </section>
-
-      <section className="skills-ticker reveal" aria-label="Core skills">
-        <div className="skills-ticker-track">
-          {[...rotatingSkills, ...rotatingSkills].map((skill, index) => (
-            <span key={`${skill}-${index}`}>
-              {skill}
-              <i aria-hidden="true">✦</i>
+          <div className="portrait anim" style={{ ["--i" as string]: 2 }}>
+            <span className="big-name" aria-hidden="true">
+              ABDUR
             </span>
-          ))}
-        </div>
-      </section>
-
-      <section id="work" className="section work-section reveal">
-        <header className="section-heading reveal">
-          <p className="eyebrow">Selected work</p>
-          <div>
-            <h2>Ideas turned into working products.</h2>
-            <p>
-              From voice-led job discovery to accessible communication tools, each project starts with a practical problem and ends with a considered solution.
-            </p>
+            <div className="frame">
+              <img src="/abdur.jpg" alt="Portrait of Abdur Raheem Shaikh" width={720} height={900} fetchPriority="high" decoding="async" />
+            </div>
+            <div className="float f1">
+              <b>Engineer</b>
+              <span>Full-stack · AI · DevOps</span>
+            </div>
+            <div className="float f2">
+              <b>Customer-first</b>
+              <span>Real issues, real fixes</span>
+            </div>
           </div>
-        </header>
+        </section>
 
-        <article className="feature-project reveal">
-          <div className="feature-copy">
-            <p className="eyebrow">Final Year Project</p>
-            <h3>VoxJobs</h3>
-            <p className="feature-summary">
-              VoxJobs is a voice-enabled AI job assistant made for Pakistan. It supports natural job searching through speech-to-text, semantic RAG search, text-to-speech responses, and direct application workflows.
-            </p>
+        <section id="experience" className="section reveal">
+          <p className="kicker">01 · Experience</p>
+          <h2>Where I’ve worked</h2>
+          <div className="timeline stagger">
+            {experience.map((e) => (
+              <article className="spot glass" key={e.role}>
+                <span className="date">{e.date}</span>
+                <div>
+                  <h3>{e.role}</h3>
+                  <p className="org">{e.org}</p>
+                  <ul>
+                    {e.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                  {e.tech.length > 0 && (
+                    <div className="chips small tech">
+                      {e.tech.map((t) => (
+                        <span key={t}>{t}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
 
-            <div className="fyp-highlights" aria-label="VoxJobs highlights">
-              <ul>
-                <li>Voice-driven job search with Speech-to-Text and Text-to-Speech.</li>
-                <li>RAG pipeline for semantic matching with vector embeddings.</li>
-                <li>Real-time job scraping from Rozee.pk, Mustakbil.com, and Jobz.pk.</li>
+        <section id="skills" className="section reveal">
+          <p className="kicker">02 · Technical skills</p>
+          <h2>What I work with</h2>
+          <div className="skills stagger">
+            {skills.map((g) => (
+              <div className={`spot glass skill ${g.span}`} key={g.title}>
+                <div className="skill-head">
+                  <i>{g.icon}</i>
+                  <h3>{g.title}</h3>
+                  <small>{g.items.length}</small>
+                </div>
+                <div className="chips">
+                  {g.items.map((i) => (
+                    <span key={i}>{i}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="projects" className="section">
+          <div className="reveal">
+            <p className="kicker">03 · Projects</p>
+            <h2>Things I’ve built</h2>
+          </div>
+
+          <div className="feature spot glass reveal">
+            <div className="feature-text">
+              <span className="badge">Final Year Project</span>
+              <h3>VoxJobs</h3>
+              <p className="sub">A voice-based AI job assistant that lets people find and apply for jobs just by talking.</p>
+              <ul className="ticks">
+                {vox.map((v) => (
+                  <li key={v}>{v}</li>
+                ))}
               </ul>
-              <ul>
-                <li>Recruiter dashboard for posting jobs and receiving CVs.</li>
-                <li>Mock interview practice to improve applicant readiness.</li>
-                <li>WebSocket communication for real-time assistant responses.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="video-frame">
-            <video src="/voxjobs-demo.mp4" autoPlay muted loop playsInline preload="none" />
-          </div>
-
-          <div className="feature-tags" aria-label="VoxJobs stack tags">
-            <span>Speech-to-text</span>
-            <span>RAG</span>
-            <span>Text-to-speech</span>
-            <span>FastAPI</span>
-            <span>PostgreSQL (Supabase)</span>
-            <span>Vector DB (Chroma)</span>
-            <span>LLMs</span>
-            <span>React</span>
-          </div>
-        </article>
-
-        <div className="project-rail-heading reveal">
-          <p>More selected projects</p>
-          <span>Scroll sideways to explore <b aria-hidden="true">→</b></span>
-        </div>
-
-        <div className="project-rail" aria-label="Selected projects">
-          {projects.map((project, index) => (
-            <article
-              className="project-card reveal"
-              key={project.title}
-              style={{ "--reveal-delay": `${index * 0.08}s` } as CSSProperties}
-            >
-              <span className="project-label">{project.label}</span>
-              <h3>{project.title}</h3>
-              <p className="stack">{project.stack}</p>
-              <p>{project.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="about" className="section about-section reveal">
-        <header className="section-heading compact reveal">
-          <p className="eyebrow">About</p>
-          <div>
-            <h2>Curious by default. Practical by design.</h2>
-            <p>I enjoy taking an unclear idea, finding the right technical path, and delivering something people can rely on.</p>
-          </div>
-        </header>
-
-        <div className="about-grid">
-          <div className="about-copy reveal">
-            <p>
-              I’m a FAST CS graduate with experience across full-stack development, AI-assisted workflows, and DevOps practices. I care about the details that make software feel trustworthy: clear flows, dependable systems, and thoughtful decisions.
-            </p>
-            <p>
-              At NETSOL Technologies, I worked on FastAPI and React applications with authentication and API integrations. As a Computer Networks Lab Demonstrator at FAST NUCES, I learned how to explain technical problems clearly and guide others through them.
-            </p>
-          </div>
-
-          <div className="focus-card reveal">
-            <span>What I bring</span>
-            <ul>
-              <li>End-to-end product thinking</li>
-              <li>Strong problem solving</li>
-              <li>Clear technical communication</li>
-              <li>Curiosity for AI and automation</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="experience section reveal">
-        <header className="section-heading compact reveal">
-          <p className="eyebrow">Experience</p>
-          <h2>Recent roles.</h2>
-        </header>
-
-        <div className="timeline reveal">
-          <article>
-            <span>Jun - Jul 2025</span>
-            <div>
-              <h3>Python Developer Intern</h3>
-              <p>NETSOL Technologies</p>
-            </div>
-            <small>Built a FastAPI and React application, including authentication workflows and API integration.</small>
-          </article>
-          <article>
-            <span>Jan - May 2025</span>
-            <div>
-              <h3>Lab Demonstrator</h3>
-              <p>FAST NUCES · Computer Networks</p>
-            </div>
-            <small>Guided students through networking labs, protocol troubleshooting, and configurations.</small>
-          </article>
-        </div>
-      </section>
-
-      <section className="education-section reveal" aria-labelledby="education-heading">
-        <p className="eyebrow">Education</p>
-        <div className="education-row">
-          <div>
-            <h2 id="education-heading">Bachelor of Science in Computer Science</h2>
-            <p>FAST NUCES, Islamabad</p>
-          </div>
-          <span>Sep 2022 - Jun 2026</span>
-        </div>
-      </section>
-
-      <section className="education-section achievement-section reveal" aria-labelledby="achievement-heading">
-        <p className="eyebrow">Achievement</p>
-        <div className="education-row">
-          <div>
-            <h2 id="achievement-heading">Dean’s List</h2>
-            <p>Recognized for achieving a GPA of 3.5+.</p>
-          </div>
-          <span>Spring 2026</span>
-        </div>
-      </section>
-
-      <section className="education-section reveal" aria-labelledby="volunteer-heading">
-        <p className="eyebrow">Volunteer Experience</p>
-        <div className="education-row">
-          <div>
-            <h2 id="volunteer-heading">Usher - Job Fair / Open House 2025</h2>
-            <p>FAST National University of Computer and Emerging Sciences (FAST-NUCES), Islamabad</p>
-            <p>- Assisted in organizing and managing the Job Fair/Open House 2025, ensuring smooth coordination of attendees and event flow.</p>
-            <p>- Guided visitors, managed registrations, and provided logistical support to enhance participant experience.</p>
-            <p>- Collaborated with faculty and student teams to handle on-ground event operations efficiently.</p>
-          </div>
-          <span>2025</span>
-        </div>
-      </section>
-
-      <section className="section skills-section reveal">
-        <header className="section-heading compact reveal">
-          <p className="eyebrow">Skills &amp; concepts</p>
-          <div>
-            <h2>A practical technical toolkit.</h2>
-            <p>
-              Tools I have used to ship applications, combined with the fundamentals I use to reason about systems and solve problems.
-            </p>
-          </div>
-        </header>
-
-        <div className="skill-groups reveal">
-          {skillGroups.map((group, index) => (
-            <article key={group.title} style={{ "--reveal-delay": `${index * 0.1}s` } as CSSProperties}>
-              <h3>{group.title}</h3>
-              <div>
-                {group.items.map((item) => (
-                  <span key={item}>{item}</span>
+              <p className="role">
+                <b>My role:</b> job scraping and ingestion, backend architecture, automated application workflows, the mock-interview module, and
+                team coordination with Jira.
+              </p>
+              <div className="chips">
+                {["Speech-to-Text", "Text-to-Speech", "RAG", "FastAPI", "PostgreSQL", "Chroma", "LLMs", "React"].map((t) => (
+                  <span key={t}>{t}</span>
                 ))}
               </div>
+            </div>
+            <div className="video">
+              <LazyVideo />
+            </div>
+          </div>
+
+          <div className="grid stagger reveal">
+            {projects.map((p) => (
+              <article className="card spot glass" key={p.title}>
+                <span className="tag">{p.tag}</span>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+                <div className="chips small">
+                  {p.stack.map((s) => (
+                    <span key={s}>{s}</span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="education" className="section reveal">
+          <p className="kicker">04 · Education</p>
+          <h2>Education &amp; recognition</h2>
+          <div className="edu stagger">
+            <article className="card spot glass">
+              <span className="tag">Sep 2022 – Jun 2026</span>
+              <h3>BS Computer Science</h3>
+              <p>FAST National University of Computer and Emerging Sciences, Islamabad</p>
             </article>
-          ))}
-        </div>
-      </section>
-
-      <footer id="contact" className="site-footer reveal">
-        <div className="footer-grid">
-          <div className="footer-brand">
-            <p className="footer-kicker">Have a project in mind?</p>
-            <a className="footer-cta" href="mailto:abdurraheemshaikh155@gmail.com">Let’s make it useful <span aria-hidden="true">↗</span></a>
-            <p className="footer-copy">Building useful products with code, systems thinking, and a bias for clarity.</p>
+            <article className="card spot glass">
+              <span className="tag">Spring 2026 · Fall 2026</span>
+              <h3>Dean’s List</h3>
+              <p>Awarded for a GPA of 3.5+.</p>
+            </article>
           </div>
+        </section>
 
-          <div className="footer-links">
-            <span>Explore</span>
-            <a href="#work">Work</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
+        <section id="contact" className="section contact reveal">
+          <p className="kicker">05 · Contact</p>
+          <h2>Let’s connect</h2>
+          <p className="muted">The best way to reach me is by email or LinkedIn.</p>
+          <div className="contact-cards stagger">
+            <a className="spot glass link-card" href={`mailto:${EMAIL}`}>
+              <span className="tag">Email</span>
+              <strong>{EMAIL}</strong>
+              <em>Write to me →</em>
+            </a>
+            <a className="spot glass link-card" href={LINKEDIN} target="_blank" rel="noreferrer">
+              <span className="tag">LinkedIn</span>
+              <strong>Abdur Raheem Shaikh</strong>
+              <em>Connect on LinkedIn ↗</em>
+            </a>
           </div>
+        </section>
+      </main>
 
-          <div className="footer-links footer-socials">
-            <span>Elsewhere</span>
-            <a href="https://www.linkedin.com/in/abdur-raheem-shaikh-55b0382b5/" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href="https://github.com/abdurraheemshaikh" target="_blank" rel="noreferrer">GitHub</a>
-            <p className="footer-status"><span className="live-dot" />Open to opportunities</p>
-          </div>
-        </div>
-
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Abdur Raheem Shaikh</span>
-          <span>Lahore, Pakistan</span>
-        </div>
+      <footer className="footer">
+        <span>© {new Date().getFullYear()} Abdur Raheem Shaikh</span>
+        <span>Lahore, Pakistan</span>
       </footer>
-    </main>
+    </>
   );
 }

@@ -1,22 +1,25 @@
 import type { Metadata } from "next";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
+const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "600"], display: "swap", variable: "--font-inter" });
+const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap", variable: "--font-grotesk" });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], display: "swap", variable: "--font-mono" });
+
 export const metadata: Metadata = {
-  title: "Abdur Raheem Shaikh | Software Engineer",
-  description: "Portfolio of Abdur Raheem Shaikh - full-stack developer building intelligent, scalable software.",
+  title: "Abdur Raheem Shaikh | Software & AI",
+  description:
+    "Portfolio of Abdur Raheem Shaikh, a FAST-NUCES Computer Science graduate building full-stack and AI-powered software, including VoxJobs, a voice-driven AI job assistant.",
   icons: { icon: "/icon.svg" },
 };
 
+const themeScript = `(function(){try{document.documentElement.dataset.theme=localStorage.getItem('theme-v2')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}})();`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className={`${inter.variable} ${grotesk.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>{children}</body>
     </html>
